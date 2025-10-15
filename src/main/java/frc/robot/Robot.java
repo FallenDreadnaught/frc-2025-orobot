@@ -3,7 +3,6 @@ package frc.robot;
 import edu.wpi.first.wpilibj.TimedRobot;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
-import frc.robot.subsystems.Pneumatics;
 
 /**
  * Main robot class that manages the robot's lifecycle and operational modes.
@@ -63,20 +62,8 @@ public class Robot extends TimedRobot {
    * robot operation
    * and should not be blocked or delayed.
    */
-  @Override
-  public void robotPeriodic() {
-    CommandScheduler.getInstance().run();
-    Pneumatics.hub.getPressureSwitch();
-    robotContainer.pneumatics.enableCompressor();
-  }
-
-  /** Called once when the robot is disabled. */
-  @Override
-  public void disabledInit() {
-    robotContainer.pneumatics.disableCompressor();
-  }
-
-  /** Called periodically when the robot is disabled. */
+  
+   /** Called periodically when the robot is disabled. */
   @Override
   public void disabledPeriodic() {
   }

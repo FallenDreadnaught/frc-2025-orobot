@@ -951,6 +951,7 @@ public class CustomSwerveInput implements Supplier<ChassisSpeeds> {
   /** Drive modes to keep track of. */
   enum SwerveInputMode {
     /**
+     * 
      * Translation only mode, does not allow for rotation and maintains current
      * heading.
      */

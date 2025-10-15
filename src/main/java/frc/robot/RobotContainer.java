@@ -60,7 +60,6 @@ public class RobotContainer {
       () -> driverController.getLeftX() * -1)
       .cubeTranslationControllerAxis(true)
       .scaleTranslation(0.75)
-      .scaleTranslation(() -> driverController.rightBumper().getAsBoolean(), 0.5)
       .withControllerHeadingAxis(
           () -> driverController.getRightX() * -1, () -> driverController.getRightY() * -1)
       .cubeRotationControllerAxis(true)
@@ -68,22 +67,8 @@ public class RobotContainer {
       .allianceRelativeControl(true)
       .headingWhile(true);
 
-  /** Coral intake subsystem */
-  // private final CoralIntake coralIntake = CoralIntake.getInstance();
 
-  /** Pneumatics for Climb **/
-  public final Pneumatics pneumatics = Pneumatics.getInstance();
-
-  /** Climb subsystem for handling climb mechanism. **/
-  private final Climb climb = Climb.getInstance();
-
-  /** CoralArm subsystem for handling coral arm **/
-  private final CoralArm manipulatorCoralArm = CoralArm.getInstance();
-
-  /** CoralIntake subsystem for handling coral intake */
-  private final CoralIntake intake = CoralIntake.getInstance();
-
-  // Add the SendableChooser for autonomous
+      // Add the SendableChooser for autonomous
   private final SendableChooser<Command> autoChooser = new SendableChooser<>();
 
   // Trigger for endgame
@@ -119,12 +104,10 @@ public class RobotContainer {
   private void configureBindings() {
     endgame.onTrue(
         Commands.sequence(
-            Commands.runOnce(() -> driverController.setRumble(RumbleType.kLeftRumble, 1.0)),
             Commands.waitSeconds(0.5),
             Commands.runOnce(() -> driverController.setRumble(RumbleType.kLeftRumble, 0.0))));
 
     configureDriverControls();
-    configureOperatorControls();
   }
 
   /**
@@ -142,45 +125,15 @@ public class RobotContainer {
         driveInputStream);
     swerveDrive.setDefaultCommand(justpleasework);
 
-    // CLIMBING CONTROL
-    driverController.y().onTrue(climb.climb());
-    driverController.a().onTrue(climb.stop());
-
     driverController.leftTrigger().onTrue(swerveDrive.correctRotation());
   }
 
   /**
    * Configure operator controller bindings for game piece and mechanism controls
    */
-  private void configureOperatorControls() {
-    // ---- CORAL MANIPULATOR CONTROLS ----
-    operatorController.a().onTrue(intake.stop());
-    operatorController.x().whileTrue(intake.intake());
-
-    operatorController.leftTrigger().whileTrue(
-        Commands.sequence(
-            manipulatorCoralArm.intakePosition(),
-            intake.intake()))
-        .onFalse(
-            manipulatorCoralArm.scorePosition());
-    operatorController.rightTrigger().whileTrue(intake.scoreCoral());
-
+  /** */  
     // ---- CORAL ARM POSITION CONTROLS ----
     // Each of these stops the manipulator before moving to ensure safe operation
-
-    // Set to score position
-    operatorController
-        .y()
-        .onTrue(
-            manipulatorCoralArm.scorePosition());
-
-    // Set to intake postion
-    operatorController
-        .b()
-        .onTrue(
-            manipulatorCoralArm.intakePosition());
-
-  }
 
   /** Configure the autonomous command chooser with available options. */
   private void configureAutoChooser() {
