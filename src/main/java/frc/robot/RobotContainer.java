@@ -11,9 +11,9 @@ import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 import frc.robot.Constants.OIConstants;
-import frc.robot.commands.*;
+import frc.robot.commands.AutoCommands;
 import frc.robot.helpers.CustomSwerveInput;
-import frc.robot.subsystems.*;
+import frc.robot.subsystems.Swerve;
 
 /**
  * Main robot configuration class that binds controls and commands to
@@ -43,8 +43,6 @@ public class RobotContainer {
   /** Xbox controller used for driver input. */
   private final CommandXboxController driverController = new CommandXboxController(OIConstants.DRIVER_CONTROLLER_PORT);
 
-  /** "Xbox" controller used for operator input. */
-  private final CommandXboxController operatorController = new CommandXboxController(1);
 
   /** Main drive subsystem for robot movement. */
   private final Swerve swerveDrive = Swerve.getInstance();
@@ -60,6 +58,7 @@ public class RobotContainer {
       () -> driverController.getLeftX() * -1)
       .cubeTranslationControllerAxis(true)
       .scaleTranslation(0.75)
+      .scaleTranslation(() -> driverController.rightBumper().getAsBoolean(), 0.5)
       .withControllerHeadingAxis(
           () -> driverController.getRightX() * -1, () -> driverController.getRightY() * -1)
       .cubeRotationControllerAxis(true)
@@ -88,12 +87,8 @@ public class RobotContainer {
   public RobotContainer() {
     DriverStation.silenceJoystickConnectionWarning(true);
     driverController.setRumble(RumbleType.kBothRumble, 0.0);
-    operatorController.setRumble(RumbleType.kBothRumble, 0.0);
-
     configureBindings();
     configureAutoChooser();
-
-    // initialize pnuematic compressor
   }
 
   /**
@@ -104,6 +99,7 @@ public class RobotContainer {
   private void configureBindings() {
     endgame.onTrue(
         Commands.sequence(
+            Commands.runOnce(() -> driverController.setRumble(RumbleType.kLeftRumble, 1.0)),
             Commands.waitSeconds(0.5),
             Commands.runOnce(() -> driverController.setRumble(RumbleType.kLeftRumble, 0.0))));
 
@@ -111,6 +107,7 @@ public class RobotContainer {
   }
 
   /**
+   * 
    * Configure driver controller bindings for drivetrain controls, autonomous
    * features, and climb
    */

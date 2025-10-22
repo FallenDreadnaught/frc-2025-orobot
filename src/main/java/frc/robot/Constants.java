@@ -20,38 +20,6 @@ public final class Constants {
   /*************
    * TODO: figure out real constant values for robot
    ********************/
-  public static final class PneumaticConstants {
-    /** PCM ID for the pneumatics. */
-    public static final int COMPRESSOR_PCM_ID = 21;
-    public static final int CAN_ID = 47;
-  }
-
-  /** Constants for the climbing mechanism. */
-  public static final class ClimbConstants {
-    /** Private constructor to prevent instantiation. */
-    private ClimbConstants() {
-    }
-
-    /** Constants for Climb Solenoid */
-    public static final int CLIMB_SOLENOID_DEPLOY = 6;
-    public static final int CLIMB_SOLENOID_RETRACT = 4;
-
-  }
-
-  public static final class CoralIntakeConstants {
-    private CoralIntakeConstants() {
-    }
-
-    public static final int INTAKE_MOTOR_CAN_ID = 48;
-    public static final int CORAL_PRESENCE_LIMIT_CHANNEL = 0;
-    public static final double CORAL_INTAKE_POWER = -0.7;
-    public static final double CORAL_SCORE_POWER = 1.0;
-
-    /** Constants for Intake Solenoid */
-    public static final int INTAKE_SOLENOID_CHANNEL = 2;
-    public static final boolean INTAKE_POS_VAL = true;
-    public static final boolean SCORE_POS_VAL = false;
-  }
 
   /* Constants for operator interface (OI). */
   public static final class OIConstants {
